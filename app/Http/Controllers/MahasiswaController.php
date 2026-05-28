@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\mahasiswa;
+use App\Models\Mahasiswa;
 use Illuminate\Http\Request;
 
 class MahasiswaController extends Controller
@@ -12,7 +12,7 @@ class MahasiswaController extends Controller
      */
     public function index()
     {
-        return view('mahasiswa.index',[
+        return view('mahasiswa.index', [
             'mahasiswa' => Mahasiswa::all()
         ]);
     }
@@ -22,17 +22,7 @@ class MahasiswaController extends Controller
      */
     public function create()
     {
-        return view('mahasiswa.create',[]);
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-     public function edit(mahasiswa $mahasiswa)
-    {
-        return view('mahasiswa.edit',[
-            'mahasiswa' => Mahasiswa::find($id)
-        ]);
+        return view('mahasiswa.create', []);
     }
 
     /**
@@ -40,25 +30,41 @@ class MahasiswaController extends Controller
      */
     public function store(Request $request)
     {
-        $data=$request->except('_token');
+        $data = $request->except('_token');
+
         Mahasiswa::create($data);
-        return redirect()->action([MahasiswaController::class,'index']);
+
+        return redirect()->action([MahasiswaController::class, 'index']);
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(mahasiswa $mahasiswa)
+    public function show($id)
     {
-        //
+        return Mahasiswa::find($id);
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function update(Request $request, mahasiswa $mahasiswa)
+    public function edit($id)
     {
-        //
+        return view('mahasiswa.edit', [
+            'mahasiswa' => Mahasiswa::find($id)
+        ]);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, $id)
+    {
+        $data = $request->except('_token', 'id', '_method');
+
+        Mahasiswa::find($id)->update($data);
+
+        return redirect()->action([MahasiswaController::class, 'index']);
     }
 
     /**
@@ -66,12 +72,8 @@ class MahasiswaController extends Controller
      */
     public function destroy($id)
     {
+        Mahasiswa::find($id)->delete();
 
-        mahasiswa::find($id)->delete();
-
-        return redirect()->action([MahasiswaController::class,'index']);
-    }
-
-    Route::delete('/mahasiswa/{id}', [MahasiswaController::class, 'destroy'])->name('mahasiswa.delete');
+        return redirect()->action([MahasiswaController::class, 'index']);
+    }    
 }
-

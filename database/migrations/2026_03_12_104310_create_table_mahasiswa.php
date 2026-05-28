@@ -15,9 +15,9 @@ return new class extends Migration
             $table->id();
             $table->string('Fullname');
             $table->string('NIM')->unique();
-            $table->string('NION')->unique();
+            $table->string('NIDN')->unique();
             $table->string('Tempat_Lahir');
-            $table->date('Tanggal_Lahir');
+            $table->date('Tanggal Lahir');
             $table->text('Alamat');
             $table->timestamps();
         });

@@ -11,13 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('table_matakuliah', function (Blueprint $table) {
+        Schema::create('table_mata_kuliah', function (Blueprint $table) {
             $table->id();
-            $table->string('jurusan_id');
-            $table->string('Kode_MK')->unique();
-            $table->string('Nama_MK');
-            $table->string('SKS')->unique();
-            $table->string('dosen_id');
+            $table->integer('Jurusan_Id');
+            $table->string('Kode_Mata_Kuliah')->unique();
+            $table->string('Nama_Mata_Kuliah');
+            $table->integer('SKS');
+            $table->integer('Dosen_Id');
             $table->timestamps();
         });
     }
@@ -27,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('table_matakuliah');
+        Schema::dropIfExists('table_mata_kuliah');
     }
 };

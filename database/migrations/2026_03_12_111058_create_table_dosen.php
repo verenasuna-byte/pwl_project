@@ -11,18 +11,18 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('table_dosen', function (Blueprint $table) {
+         Schema::create('tabel_dosen',function (Blueprint $table) {
             $table->id();
             $table->string('Fullname');
-            $table->string('NIP')->unique();
-            $table->string('NION')->unique();
+            $table->string('NIP');
+            $table->string('NIDN');
             $table->string('Pendidikan_Terakhir');
-            $table->string('jurusan_id');
+            $table->string('Jurusan_id');
             $table->string('Tempat_Lahir');
             $table->date('Tanggal_Lahir');
             $table->text('Alamat');
             $table->timestamps();
-        });
+           });  
     }
 
     /**
@@ -30,6 +30,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('table_dosen');
+        //
     }
 };
