@@ -11,19 +11,29 @@
         @csrf
         <table class="table table-dark table-striped-columns">
             <tr>
-                <td>Jurusan</td>
+                <td>Jurusan Id</td>
                 <td>:</td>
-                <td><input type="text" name="Jurusan"></td>
+                <td><input type="text" name="Jurusan_Id"></td>
             </tr>
             <tr>
                 <td>Kode Mata Kuliah</td>
                 <td>:</td>
-                <td><input type="text" name="KodeMK"></td>
+                <td><input type="text" name="Kode_Mata_Kuliah"></td>
             </tr>
             <tr>
                 <td>Nama Mata Kuliah</td>
                 <td>:</td>
-                <td><input type="text" name="NamaMK"></td>
+                <td><input type="text" name="Nama_Mata_Kuliah"></td>
+            </tr>
+            <tr>
+                <td>SKS</td>
+                <td>:</td>
+                <td><input type="text" name="SKS"></td>
+            </tr>
+             <tr>
+                <td>Dosen Id</td>
+                <td>:</td>
+                <td><input type="text" name="Dosen_Id"></td>
             </tr>
             <tr>
                 <td colspan="3">
