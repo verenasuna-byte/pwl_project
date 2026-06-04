@@ -11,13 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('table_dosen', function (Blueprint $table) {
+        Schema::create('table_mahasiswa', function (Blueprint $table) {
             $table->id();
             $table->string('Fullname');
-            $table->string('NIP')->unique();
-            $table->string('NION')->unique();
-            $table->string('Pendidikan_Terakhir');
-            $table->string('jurusan_id');
+            $table->string('NIM')->unique();
+            $table->string('NIDN')->unique();
             $table->string('Tempat_Lahir');
             $table->date('Tanggal_Lahir');
             $table->text('Alamat');
@@ -30,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('table_dosen');
+        Schema::dropIfExists('table_mahasiswa');
     }
 };

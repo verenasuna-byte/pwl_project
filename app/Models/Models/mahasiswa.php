@@ -8,12 +8,12 @@ class Mahasiswa extends Model
 {
     protected $table = 'table_mahasiswa';
 
-    protected $fillable = [
+     protected $fillable = [
         'Fullname',
         'NIM',
-        'NISN',
+        'NIDN',
         'Tempat_Lahir',
         'Tanggal_Lahir',
-        'Alamat',
+        'Alamat'
     ];
 }
